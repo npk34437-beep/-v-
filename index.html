@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMIC FOCUS - สำรวจสมาธิ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Kanit:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #00d4ff; --pink: #ff007a; --bg: #050b18; }
+        body { background: var(--bg); color: white; font-family: 'Kanit', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        #starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: black; }
+        
+        .glass { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            padding: 30px; border-radius: 25px; 
+            text-align: center; width: 350px; 
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-family: 'Orbitron'; color: var(--primary); font-size: 1.4rem; margin: 0; letter-spacing: 2px; }
+        .subtitle { font-size: 0.7rem; color: var(--pink); margin-bottom: 20px; font-weight: bold; }
+
+        /* วงกลมตัวเลข */
+        .timer-circle {
+            width: 180px; height: 180px; border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%; margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #timer { font-family: 'Orbitron'; font-size: 3.5rem; text-shadow: 0 0 15px var(--primary); }
+
+        /* โซนปุ่มดาวเคราะห์ */
+        .planet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+        .planet-btn { 
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: white; padding: 8px; border-radius: 8px; font-size: 0.6rem;
+            cursor: pointer; font-family: 'Orbitron'; transition: 0.3s;
+        }
+        .planet-btn:hover { background: var(--primary); color: black; }
+        .active-planet { border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+        /* ปุ่มสีชมพู */
+        .start-btn { 
+            background: var(--pink); border: none; color: white; 
+            width: 100%; padding: 15px; border-radius: 50px;
+            font-family: 'Orbitron'; font-size: 1rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 0 20px var(--pink); transition: 0.3s;
+        }
+        .start-btn:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        #status { font-size: 0.7rem; margin-top: 15px; color: #888; }
+    </style>
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <div class="glass">
+        <h1>COSMIC FOCUS</h1>
+        <div class="subtitle">SELECT YOUR MISSION</div>
+        
+        <div class="timer-circle">
+            <div id="timer">00:00</div>
+        </div>
+
+        <div class="planet-grid">
+            <button class="planet-btn" onclick="setTimer(10, this)">MERCURY</button>
+            <button class="planet-btn" onclick="setTimer(15, this)">VENUS</button>
+            <button class="planet-btn" onclick="setTimer(25, this)">EARTH</button>
+            <button class="planet-btn" onclick="setTimer(30, this)">MOON</button>
+            <button class="planet-btn" onclick="setTimer(45, this)">MARS</button>
+            <button class="planet-btn" onclick="setTimer(60, this)">JUPITER</button>
+            <button class="planet-btn" onclick="setTimer(90, this)">SATURN</button>
+            <button class="planet-btn" onclick="setTimer(100, this)">URANUS</button>
+            <button class="planet-btn" onclick="setTimer(120, this)">NEPTUNE</button>
+        </div>
+
+        <button class="start-btn" onclick="toggleMission()" id="mainBtn">LAUNCH MISSION</button>
+        <div id="status">STANDING BY</div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="space-ambient.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
